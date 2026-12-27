@@ -60,14 +60,14 @@
       display:block; font-size:11px; color:rgba(229,231,235,.70);
       font-weight:800; margin-bottom:6px; text-transform:uppercase; letter-spacing:.06em;
     }
-    input[type="text"],select{
+    input[type="text"],input[type="time"],select{
       width:100%; padding:10px 12px; border-radius:10px;
       border:1px solid rgba(255,255,255,.12); background:var(--field);
       color:var(--text); outline:none; font-size:14px; min-height:42px;
     }
     select option{color:#111827}
     input[type="text"]::placeholder{color:rgba(229,231,235,.45)}
-    input[type="text"]:focus-visible,select:focus-visible{
+    input[type="text"]:focus-visible,input[type="time"]:focus-visible,select:focus-visible{
       border-color:rgba(96,165,250,.65);
       box-shadow:0 0 0 3px rgba(96,165,250,.20);
     }
@@ -105,6 +105,8 @@
     .mesa-campos.aberto{display:flex}
     .evento-campo{display:none}
     .evento-campo.aberto{display:block}
+    .horario-manual{display:none; margin-top:10px}
+    .horario-manual.aberto{display:block}
     .actions{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
     .btn{
       padding:11px 12px; border-radius:12px; border:1px solid rgba(255,255,255,.14);
@@ -197,7 +199,7 @@
   <script>
     const GRADUACOES = ['Sd PM','Cb PM','3º Sgt PM','2º Sgt PM','1º Sgt PM','Sub-Ten PM'];
     const TIPOS = ['Ordinária','Apoio','Ponte','Evento'];
-    const HORARIOS = ['07h às 19h','19h às 07h','07h às 07h','13h às 01h','10h às 12h'];
+    const HORARIOS = ['07h às 19h','19h às 07h','07h às 07h','06h às 18h','05h às 17h','13h às 01h','10h às 12h'];
     let contadorGuarnicao = 0;
 
     function opcoes(valores, selecionado){
@@ -218,6 +220,18 @@
     function alternarEvento(id){
       const tipo = document.getElementById('tipo' + id).value;
       document.getElementById('evento' + id).classList.toggle('aberto', tipo === 'Evento');
+    }
+
+    function alternarHorario(id){
+      const manual = document.getElementById('hor' + id).value === 'manual';
+      document.getElementById('horManual' + id).classList.toggle('aberto', manual);
+    }
+
+    // "06:00" -> "06h" ; "06:30" -> "06h30"
+    function formatarHora(valor){
+      if (!valor) return '';
+      const [hora, minuto] = valor.split(':');
+      return minuto === '00' ? `${hora}h` : `${hora}h${minuto}`;
     }
 
     function renumerar(){
@@ -281,7 +295,22 @@
         </div>
         <div>
           <label for="hor${id}">Horário</label>
-          <select id="hor${id}">${opcoes(HORARIOS, '07h às 19h')}</select>
+          <select id="hor${id}" onchange="alternarHorario(${id})">
+            ${opcoes(HORARIOS, '07h às 19h')}
+            <option value="manual">Outro horário (manual)…</option>
+          </select>
+          <div id="horManual${id}" class="horario-manual">
+            <div class="inline">
+              <div class="col">
+                <label for="horInicio${id}">Início</label>
+                <input id="horInicio${id}" type="time" value="06:00">
+              </div>
+              <div class="col">
+                <label for="horFim${id}">Fim</label>
+                <input id="horFim${id}" type="time" value="18:00">
+              </div>
+            </div>
+          </div>
         </div>`;
       document.getElementById('guarnicoes').appendChild(bloco);
       renumerar();
@@ -306,9 +335,14 @@
       const descricao = document.getElementById('descricao' + id).value.trim();
       let local = `${tipo} (SETOR-${setor})`;
       if (tipo === 'Evento' && descricao) local += ` - ${descricao}`;
+      const horarioSelecionado = document.getElementById('hor' + id).value;
+      const inicio = formatarHora(document.getElementById('horInicio' + id).value);
+      const fim = formatarHora(document.getElementById('horFim' + id).value);
+      const horario = horarioSelecionado === 'manual'
+        ? (inicio && fim ? `${inicio} às ${fim}` : '')
+        : horarioSelecionado;
       return {
-        vtr, policiais, local,
-        horario: document.getElementById('hor' + id).value,
+        vtr, policiais, local, horario,
         vazia: !vtr && policiais.length === 0
       };
     }
@@ -337,9 +371,9 @@
         alert('Preencha ao menos uma guarnição (viatura e Policial 1).');
         return;
       }
-      const incompleta = guarnicoes.findIndex(g => !g.vtr || g.policiais.length === 0);
+      const incompleta = guarnicoes.findIndex(g => !g.vtr || g.policiais.length === 0 || !g.horario);
       if (incompleta >= 0){
-        alert(`Guarnição ${incompleta + 1}: falta a viatura ou o Policial 1.`);
+        alert(`Guarnição ${incompleta + 1}: falta a viatura, o Policial 1 ou o horário manual (início e fim).`);
         return;
       }
 
