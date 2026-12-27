@@ -171,7 +171,7 @@
       <div id="guarnicoes" style="display:flex;flex-direction:column;gap:14px"></div>
 
       <button type="button" class="btn btn-add" onclick="adicionarGuarnicao()">
-        ＋ Adicionar mais uma guarnição (Apoio)
+        ＋ Adicionar mais uma guarnição
       </button>
 
       <!-- Destaque: negrito nas opções importantes -->
@@ -269,7 +269,7 @@
             <select id="setor${id}">${opcoes(['1','2','3','4'], '1')}</select>
           </div>
           <div class="col">
-            <label for="tipo${id}">Local</label>
+            <label for="tipo${id}">Tipo de local ▾</label>
             <select id="tipo${id}" onchange="alternarEvento(${id})">
               ${opcoes(TIPOS, primeira ? 'Ordinária' : 'Apoio')}
             </select>
@@ -343,7 +343,10 @@
         return;
       }
 
-      let texto = `${saudacao}! Guarnição iniciando serviço\n\n`;
+      const titulo = guarnicoes.length > 1
+        ? 'Guarnições iniciando serviço'
+        : 'Guarnição iniciando serviço';
+      let texto = `${saudacao}! ${titulo}\n\n`;
       if (mesa) texto += `🔹 *Na Mesa:* ${imp(mesa)}\n\n`;
 
       guarnicoes.forEach(g => {
