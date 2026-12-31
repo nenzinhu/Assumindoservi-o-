@@ -200,6 +200,7 @@
   <script>
     const GRADUACOES = ['Sd PM','Cb PM','3º Sgt PM','2º Sgt PM','1º Sgt PM','Sub-Ten PM'];
     const TIPOS = ['Ordinária','Apoio','Ponte','Evento'];
+    const NOMES_POLICIAIS = ['','Bardt','Martins Jr.','Cavalazzi','Walter','Francisco','Douglas','Martins','Leonardo','Carine','Diego','Fabiana','Brito Jr.','Silva','Thiago','Santos','Andrade','Ademir','Cabral','Jeferson','Scarabelot','Matheus','Bruno Silveira','Juliana','Nathan','Gustavo','Charline','Fonseca','Rodrigues','Osório','Dijalma'];
     const HORARIOS = ['07h às 19h','19h às 07h','07h às 07h','06h às 18h','05h às 17h','13h às 01h','10h às 12h'];
     let contadorGuarnicao = 0;
 
@@ -268,14 +269,14 @@
           <label>Policial 1</label>
           <div class="pol-row">
             <select id="grad${id}_1">${opcoes(GRADUACOES, 'Cb PM')}</select>
-            <input id="nome${id}_1" type="text" placeholder="Nome" oninput="formatarNome(this)">
+            <select id="nome${id}_1">${opcoes(NOMES_POLICIAIS, '')}</select>
           </div>
         </div>
         <div>
           <label>Policial 2 (opcional)</label>
           <div class="pol-row">
             <select id="grad${id}_2">${opcoes(GRADUACOES, 'Cb PM')}</select>
-            <input id="nome${id}_2" type="text" placeholder="Nome" oninput="formatarNome(this)">
+            <select id="nome${id}_2">${opcoes(NOMES_POLICIAIS, '')}</select>
           </div>
         </div>
         <div class="inline">
