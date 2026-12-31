@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Assunção de Serviço</title>
+  <link rel="icon" type="image/svg+xml" href="viatura.svg" />
 
   <style>
     :root{
@@ -143,7 +144,7 @@
   <div class="wrap">
     <div class="card">
       <header>
-        <h1>🚔 Assunção de Serviço</h1>
+        <h1><img src="viatura.svg" alt="Viatura policial" width="34" height="24" style="vertical-align:-5px;margin-right:6px" /> Assunção de Serviço</h1>
         <p>Preencha a guarnição, gere o texto e envie no WhatsApp.</p>
       </header>
 
@@ -381,12 +382,12 @@
         ? 'Guarnições iniciando serviço'
         : 'Guarnição iniciando serviço';
       let texto = `${saudacao}! ${titulo}\n\n`;
-      if (mesa) texto += `🔹 *Na Mesa:* ${imp(mesa)}\n\n`;
+      if (mesa) texto += `🚔 *Na Mesa:* ${imp(mesa)}\n\n`;
 
       guarnicoes.forEach(g => {
-        texto += `🔹 *Viatura:* ${imp(`PM-${g.vtr} — ${g.local}`)}\n`;
-        texto += `🔹 *Policiais:* ${imp(g.policiais.join(' / '))}\n`;
-        texto += `🔹 *Horário:* ${imp(g.horario)}\n\n`;
+        texto += `🚔 *Viatura:* ${imp(`PM-${g.vtr} — ${g.local}`)}\n`;
+        texto += `🚔 *Policiais:* ${imp(g.policiais.join(' / '))}\n`;
+        texto += `🚔 *Horário:* ${imp(g.horario)}\n\n`;
       });
 
       texto += 'Bom serviço a todos! 👮‍♂️⚡';
